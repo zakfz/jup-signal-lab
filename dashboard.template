@@ -1,0 +1,307 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JUP Signal Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#172d2c;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;--line:#dce4df;--green:#006954;--red:#b34127;--muted:#526963}header{background:#102e2a;color:white}header>div,main{max-width:1280px;margin:auto;padding:0 36px}header>div,.row,nav,.brand,.controls,.legend{display:flex;align-items:center;gap:14px}header>div,.row{justify-content:space-between}header>div{height:74px}.brand{font-weight:690;font-size:19px;letter-spacing:-.4px;gap:10px}.brand svg{width:35px;height:35px}nav{gap:26px;height:100%}button,select,input{font:inherit;color:inherit;cursor:pointer}button,select{border:1px solid #cbd8d1;background:white;border-radius:7px;padding:8px 13px;font-size:14px;font-weight:550;min-height:39px}button:hover,select:hover{background:#eff5f1}select{appearance:none;padding-right:34px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f5040' stroke-width='1.5'/%3E%3C/svg%3E") right 12px center no-repeat}nav button{background:none;border:none;color:#b8d2cb;padding:0 3px;height:100%;border-radius:0;border-bottom:3px solid transparent}nav button.active,nav button:hover{color:white;border-bottom-color:#bbea92;background:transparent}.tag{font-size:12px;letter-spacing:.8px;font-weight:650;text-transform:uppercase;color:#bdea9d}.sub,small{font-size:14px;color:var(--muted)}small{display:block}main{padding-top:32px;padding-bottom:50px}h1,h2,p{margin:0}h1{font-size:32px;font-weight:640;letter-spacing:-1.3px;line-height:1.2;margin-bottom:6px}h2{font-size:18px;font-weight:640;letter-spacing:-.4px}.controls{gap:22px;flex-wrap:wrap;margin:23px 0 18px}.controls label>span,.label{font-size:13px;font-weight:600;display:block;margin-bottom:6px;color:var(--muted)}.seg{display:flex;gap:2px;background:#e4eae6;border-radius:9px;padding:3px}.seg button{border:0;background:none;color:#446159;padding:6px 16px;min-height:34px}.seg .active{color:#143830;background:#fff;box-shadow:0 1px 3px #102e2a24}.controlcost{min-width:170px;max-width:255px;flex:1}.controlcost b{float:right;color:#133830;font-family:monospace;font-size:14px}input[type=range]{width:100%;accent-color:var(--green);height:22px;margin:6px 0}#reset{margin:21px 0 0 auto}.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:21px;min-width:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 16px;padding:20px 0}.stats>div{padding:0 22px;border-right:1px solid var(--line)}.stats>div:last-child{border:0}.num{font-size:29px;font-weight:600;letter-spacing:-1px;margin:1px 0}.up{color:var(--green)}.down{color:var(--red)}.grid{display:grid;grid-template-columns:1fr 346px;gap:16px}.legend{font-size:13px;flex-wrap:wrap;gap:15px}.legend i{display:inline-block;width:16px;height:3px;vertical-align:middle;background:#087862;margin-right:6px}.legend i.raw{background:#7d8eaf}.plot{position:relative;margin:15px -4px 8px}#chart{display:block;width:100%;height:265px;touch-action:pan-y}.tip{position:absolute;background:#132f2b;color:white;pointer-events:none;padding:9px 13px;border-radius:6px;font-size:13px;top:10px;box-shadow:0 4px 10px #0001}.sep{border-top:1px solid var(--line);padding-top:14px;margin-top:12px}.filter{display:flex;align-items:center;justify-content:space-between;padding:11px 0;gap:10px;cursor:pointer}.filter+.filter{border-top:1px solid #edf1ef}.filter b{font-size:15px;font-weight:600}.filter small{font-size:13px}.filter input{appearance:none;background:#dce5e0;border-radius:18px;position:relative;width:36px;height:21px;flex:none;margin:0}.filter input:checked{background:var(--green)}.filter input:before{content:'';position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:white;box-shadow:0 1px 3px #0002}.filter input:checked:before{left:18px}.tint{background:#ecf5f0;padding:10px 12px;border-radius:7px;font-size:14px}.warn{background:#fff1d7;color:#71430c}.stack{margin-top:16px}.scroll{overflow:auto}table{width:100%;font-size:14px;border-collapse:collapse;white-space:nowrap}th,td{text-align:right;padding:11px 12px;border-bottom:1px solid #e5ebe8}th{font-size:13px;color:var(--muted);font-weight:550;background:#f5f8f6}td:first-child,th:first-child{text-align:left}tr:last-child td{border-bottom:0}td{font-variant-numeric:tabular-nums}tr:hover td{background:#f6faf8}.action{background:var(--green);border-color:var(--green);color:white;display:flex;align-items:center;gap:9px}.action:hover{background:#075544}details{margin-top:14px}summary{cursor:pointer;font-weight:600}details p,.method p{margin:10px 0;color:#425b56}.method{max-width:950px}.method h2{margin-top:22px}.method h2:first-child{margin-top:0}a{color:var(--green)}.bookline{display:grid;grid-template-columns:1fr 40px 1fr;gap:10px;text-align:center;margin:10px 0;font-size:14px}.bookline div{padding:7px;border-radius:4px}.bookline div:first-child{text-align:right}.bookline div:last-child{text-align:left}.head{margin-bottom:16px}.mono{font:14px ui-monospace,monospace}.right{text-align:right}.eyebrow{letter-spacing:1.3px;text-transform:uppercase;font-size:12px;color:#407465;font-weight:650;margin-bottom:7px}.hidden,[hidden]{display:none!important}.compact{display:flex;gap:6px;align-items:center}footer{font-size:13px;color:var(--muted);margin-top:20px}
+@media(max-width:940px){.grid{grid-template-columns:1fr}.controls{gap:12px}main,header>div{padding-left:20px;padding-right:20px}.tag{display:none}.stats .num{font-size:23px}.stats>div{padding:0 12px}#reset{margin-left:0}.controlcost{min-width:130px}}
+@media(max-width:690px){header>div{height:auto;flex-wrap:wrap;padding-top:14px;gap:6px}.tag{display:block;font-size:10px}nav{order:3;width:100%;height:45px;gap:19px}main{padding:21px 13px 36px}h1{font-size:26px}.row{flex-wrap:wrap;gap:10px}.action{padding:6px 9px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.controls select{width:100%;max-width:100%}.seg button{padding:6px 9px;flex:1}.controlcost{grid-column:1/3;max-width:none}.stats{grid-template-columns:1fr 1fr;padding:0}.stats>div{padding:13px;border-bottom:1px solid var(--line)}.stats>div:nth-child(2){border-right:0}.stats>div:nth-child(3){border-bottom:0}.box:not(.stats){padding:15px}.stats small,.filter small{font-size:12px}.num{font-size:23px}.sub{font-size:13px}.plot{margin-left:-9px}#chart{height:215px}.right{text-align:left}#reset{margin:0;align-self:end}.compact{flex-wrap:wrap}.label{margin-bottom:1px}.brand{font-size:17px}}
+body{background:#f6f8f6;color:#122f29;--green:#00694f;--muted:#4e655f;--line:#dbe4df}
+header{background:#fff;border-bottom:1px solid var(--line);color:#163b32}
+header>div,main{max-width:1228px;padding-left:38px;padding-right:38px}
+main{padding-top:36px}header>div{height:74px}.brand{color:#14382e;text-decoration:none}.brand svg{color:#008762}.mode{font-size:14px;display:flex;align-items:center;gap:7px;color:var(--muted)}
+nav{gap:32px}nav a{font-size:15px;display:flex;align-items:center;height:100%;border-bottom:3px solid transparent;text-decoration:none;font-weight:550;color:#48605b;padding:3px 1px 0}
+nav a:hover,nav a[aria-current]{color:#00644a;border-bottom-color:#007859}
+a.soft,button.soft,a.action{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px;font-weight:600;min-height:44px;border-radius:9px;padding:11px 18px}
+.soft{background:#fff;color:#155541;border:1px solid #c6d6ce}
+.soft:hover{background:#e8f4ec}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.hero,.lesson{display:grid;grid-template-columns:0.91fr 1.09fr;align-items:center;gap:6%}
+.hero{padding:23px 0 42px}.pitch h1{font:normal clamp(3.55rem,5.25vw,4.7rem)/.99 Georgia,serif;letter-spacing:-.052em;margin:19px 0 21px}
+.pitch em{color:var(--green)}.eyebrow{font-size:12px;color:#22674f;letter-spacing:1.55px}
+.pitch p,.lesson p,.intro{font-size:17px;line-height:1.56;color:#405b52;max-width:66ch}
+.pitch p+p{margin-top:11px}.pitch b{color:#173b30}
+.story{background:linear-gradient(130deg,#103f34,#0c302b);color:white;border-radius:21px;padding:26px 28px 24px;min-width:0;box-shadow:0 12px 26px -16px #103d323d}
+.story h2{font-size:17px}.choice{display:flex;border-radius:9px;padding:3px;background:#082a23}
+.choice button{color:#c6ded4;background:none;min-height:35px;border:none;padding:7px 13px}.choice [aria-pressed=true]{color:#10372b;background:#d1f6b6}
+.pair{display:flex;gap:20px;align-items:center;color:#e4f2ee;font-size:14px;flex-wrap:wrap;margin:23px 0 4px}
+.pair span:first-child:before,.pair span:nth-child(2):before{content:'';display:inline-block;width:17px;vertical-align:middle;border-top:3px solid #bbf685;margin-right:7px}
+.pair span:nth-child(2):before{border-top:2px dashed #88cef8}
+#caseDate{margin-left:auto;color:#c3dad2;font-size:13px}
+#example{width:100%;display:block;height:214px;margin:6px 0 11px}.caption{font-size:15px;color:#e2eee8;border-top:1px solid #ffffff30;padding-top:16px;min-height:65px}.caption b{color:#cefaac}
+.lesson{grid-template-columns:1.17fr 1fr;gap:8%;background:white;border:1px solid var(--line);padding:30px 35px;border-radius:17px}.lesson h2{font-size:26px;letter-spacing:-.8px;line-height:1.27;margin:8px 0 10px}.lesson p{font-size:16px}.lesson label{margin:19px 0 0;font-size:15px}
+output{color:var(--green);font-weight:650}.ends{font-size:13px;color:var(--muted);margin-top:-6px}
+.receipt{padding-left:9%;border-left:1px solid var(--line)}h3{margin:0 0 3px;font-size:18px}.receipt .row{margin-top:13px;font-size:16px}.total{padding-top:10px;border-top:1px solid var(--line)}#after{font-size:23px}
+.receipt .soft{width:100%;margin-top:14px;font-size:14px}.notice{font-size:14px;margin:15px 0;color:var(--muted)}
+.skip{position:absolute;left:-1000px;top:8px;padding:12px;background:white;z-index:5}.skip:focus{left:10px}
+:focus-visible{outline:3px solid #2c77cb;outline-offset:4px}.story :focus-visible{outline-color:#fff}
+main:focus,h1:focus{outline:none}
+button:disabled{opacity:.55;cursor:default}
+button,input,select{min-height:40px}
+input[type=range]{min-height:30px}
+.filter input{min-height:21px}.filter{min-height:58px}.seg button{min-height:36px}
+.intro{font-size:16px;margin-top:10px;max-width:80ch}.controls{gap:18px}.controlcost{max-width:300px}
+#guide .method{margin:auto;max-width:850px;padding:24px 30px}
+#guide>div:first-child{max-width:850px;margin:0 auto 20px}
+summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:44px;font-size:17px}summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:#137657;font-size:22px;font-weight:400;line-height:1}
+details[open]>summary:after{content:'−'}
+details.box{padding:11px 21px}.box[open]>summary{margin-bottom:10px}
+.method details{padding:9px 0;margin-top:0;border-bottom:1px solid var(--line)}.method details:last-child{border-bottom:0}
+.method p{line-height:1.68}.method p b{color:#193d32}
+.method .eyebrow{margin-top:26px}.method h2{font-size:20px}.method h2:not(:first-child){margin-top:24px}
+h1{font-size:34px}.chartinfo{font-size:15px;line-height:1.55}.stats .num{font-size:27px}.stats .label{font-size:14px}
+#comparison,#history{margin-top:14px}#comparison small,#history small{margin-bottom:9px}
+#results{margin:16px 0 0;font-size:14px;color:#4e655f}
+#cost{margin:4px 0 0}
+#count{font-size:14px}.tint{margin-top:10px}.helper{color:var(--muted);font-size:15px;margin-top:5px}
+#book .stats .num{font-size:24px}#reset{margin-left:auto}
+#coverage{margin-top:12px}
+#explain{line-height:1.65}
+#chart{height:300px}
+@media(max-width:1000px){
+ .hero{gap:4%}.pitch h1{font-size:3.4rem}.pitch p{font-size:16px}.story{padding:21px}.pair{gap:10px}
+ .story>.row{flex-wrap:wrap;gap:9px}.lesson{gap:5%;padding:25px}main,header>div{padding-left:24px;padding-right:24px}
+ .controls{gap:12px;justify-content:flex-start}.controlcost{min-width:160px}.stats .num{font-size:23px}
+ .stats>div{padding:0 14px}#reset{margin-left:0}.stats small{font-size:13px}
+}
+@media(max-width:820px){
+ .mode{display:none}.hero,.lesson{grid-template-columns:1fr;gap:24px}.hero{padding:6px 0 23px}.pitch h1 br{display:none}
+ .receipt{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}
+ .links{margin-top:18px}nav{gap:22px}.pitch h1{margin:12px 0 14px}.story{padding:22px}
+}
+@media(max-width:690px){
+ main{padding:23px 15px 32px}header>div{height:auto;padding:14px 16px 0;gap:6px}.mode{display:flex;font-size:12px}
+ nav{gap:0;justify-content:space-between;height:48px}nav a{font-size:14px}
+ .pitch h1{font-size:clamp(2.38rem,10vw,3rem)}.pitch h1 br{display:none}
+ .pitch p{line-height:1.48}.pitch p+p{margin-top:8px}.eyebrow{font-size:11px;letter-spacing:1.15px}
+ .hero .links{gap:9px}.hero .links a{flex:auto;font-size:14px;padding:11px 9px}
+ .story{padding:17px;border-radius:16px}.story h2{font-size:15px}.choice button{padding:6px 9px;font-size:13px}
+ #example{height:174px}.pair{margin-top:16px;font-size:13px;gap:8px 14px}.pair span:before{width:12px!important}#caseDate{font-size:12px}
+ .lesson{padding:19px;gap:17px}.lesson h2{font-size:23px}.caption{font-size:14px}
+ .intro{font-size:15px}.stats>div{padding:13px 10px}.stats .num{font-size:21px}.stats .label,.stats small{font-size:13px}
+ .controls{gap:12px}#test .controls{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ .controlcost{grid-column:span 2;max-width:none;grid-row:3}#reset{align-self:end;margin-top:0}
+ #book .controls{display:flex}#book .controls label{width:100%}#book .stats .num{font-size:19px}
+ #guide .method{padding:13px 17px}.method p{font-size:15px}#guide summary{font-size:16px}
+ .filter small{font-size:14px}.filter{min-height:62px}#chart{height:215px}.head{margin-bottom:9px}
+ .row .legend{font-size:13px}h1{font-size:28px}.seg button{padding:6px 5px}
+}
+@media(max-width:365px){.mode{display:none}.stats .num{font-size:18px}#caseDate{margin-left:0}.pair{gap:6px 12px}.seg button{font-size:13px}.stats small{font-size:12px}}
+</style></head>
+<body>
+<a href="#content" onclick="event.preventDefault();document.getElementById('content').focus()" class="skip">Skip to content</a>
+<header><div>
+<a class="brand" href="#home" aria-label="JUP Signal Lab home"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.3" aria-hidden="true"><path d="M3 19 Q8 2 24 5M3 26 Q11 3 34 11M7 32 Q17 11 37 19M13 36 Q21 20 36 26M21 37 Q25 31 32 32"/></svg>JUP Signal Lab</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#test">Backtest</a><a href="#book">Order book</a><a href="#guide">Guide</a></nav>
+<span class="mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 6v6l4 2"/></svg>Historical data</span>
+</div></header>
+<main id="content" tabindex="-1">
+<section id="home">
+<div class="hero">
+<div class="pitch">
+<div class="eyebrow">Jupiter &nbsp; / &nbsp; Solana &nbsp; / &nbsp; Bitcoin</div>
+<h1>Can JUP close<br> the <em>gap?</em></h1>
+<p>JUP is the token of Jupiter, a trading platform on Solana. We use moves in Solana and Bitcoin to estimate how much JUP might move.</p>
+<p>The difference between that estimate and what JUP actually does is the <b>gap</b>. Explore what happened next, using past prices and simulated trades.</p>
+<div class="links"><a class="action" href="#test">Open backtest</a><a class="soft" href="#guide">Learn the basics</a></div>
+</div>
+<div class="story">
+<div class="row"><h2>Two real examples</h2><div class="choice" role="group" aria-label="Choose a past example"><button id="narrow" aria-pressed="true">Narrows</button><button id="wide" aria-pressed="false">Widens</button></div></div>
+<div class="pair"><span>JUP</span><span>Model estimate</span><span id="caseDate"></span></div>
+<svg id="example" role="img" aria-label="Cumulative price change for JUP and the model, in five-minute steps"></svg>
+<div class="caption" id="exampleText" aria-live="polite"></div>
+</div>
+</div>
+<div class="lesson">
+<div><div class="eyebrow">Interactive example</div><h2>What do trading costs change?</h2>
+<p>We tested 112 simulated trades lasting 15 minutes each. We kept cases where the balance of buy and sell orders supported a reversal. Move the slider to see how much of the average gain survives.</p>
+<label for="practice" class="row"><b>Cost to enter or exit</b><output id="practiceValue"></output></label>
+<input id="practice" type="range" min="0" max="4" step="0.1" value="1">
+<div class="row ends"><span>0%</span><span>0.04%</span></div>
+</div>
+<div class="receipt"><h3>Average trade</h3><small>$10,000 simulated across JUP, SOL and BTC</small>
+<div class="row"><span>Before costs</span><b id="before"></b></div>
+<div class="row"><span>Entry and exit costs</span><b id="spent"></b></div>
+<div class="row total"><b>After costs</b><strong id="after" aria-live="polite"></strong></div>
+<button id="try" class="soft">See these settings in Backtest</button>
+</div></div>
+<p class="notice">This example covers only 18 days with matching trades. Other days or different costs could change the result. No real money is involved.</p>
+</section>
+<section id="test" hidden><div class="row"><div><div class="eyebrow">JUP / USDT &nbsp; · &nbsp; SOL + BTC hedge</div><h1>Test the strategy</h1><p class="sub">March 2025 to November 2026 · Simulated trades · UTC</p></div><button id="export" class="action"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>Export signals</button></div>
+<p class="intro">Pick how long to hold each trade and how big the gap must be. Turn on a filter to see which trades remain and how the average result changes.</p><div class="controls"><div><span class="label">Trade length</span><div class="seg" id="tf"><button class="active">5m</button><button>15m</button><button>60m</button></div></div>
+<label><span>Gaps to test</span><select id="q"><option value="90">Top 10%</option><option value="95">Top 5%</option><option value="99">Top 1%</option></select></label>
+<label><span>Test period</span><select id="period"><option value="">All months</option><option>2025</option><option>2026</option></select></label>
+<label class="controlcost"><span>Cost to enter or exit <b id="fee"></b></span><input type="range" min="0" max="20" step=".1" value="1" id="cost"></label><button id="reset">Reset</button></div>
+<div class="box stats" id="stats" aria-live="polite"></div>
+<div class="grid"><div class="box"><div class="row"><h2>Running profit or loss</h2><div class="legend"><span><i></i>After costs</span><span><i class="raw"></i>Before costs</span></div></div>
+<div class="plot"><svg id="chart" role="img" aria-label="Cumulative profit or loss in dollars over time"></svg><div class="tip" hidden id="tip"></div></div>
+<small>Each trade uses a fixed $10,000 split across the three assets. The chart adds up gains and losses without reinvesting them.</small>
+<div id="callout" class="sep chartinfo"></div></div>
+<div class="box"><div class="row"><h2>Filter trades</h2><span class="mono" id="count"></span></div><div id="filters"></div><div id="coverage" class="tint"></div></div></div>
+<details class="box" id="comparison"><summary>Compare the five filters individually</summary><small>Each row starts with the signals that have the required data. Results are in basis points (bp) per trade after costs.</small><div class="scroll"><table><thead><tr><th>Rule</th><th>Eligible</th><th>Passed</th><th>Without filter</th><th>With filter</th><th>Difference</th></tr></thead><tbody id="compare"></tbody></table></div><small class="sep">1 bp is 0.01%, or $1 for every $10,000. Small samples can give misleading results.</small></details>
+<details class="box" id="history"><summary>See individual trades</summary><div class="row head"><small>Most recent first · Times in UTC</small><div class="compact"><button id="prev">Newer</button><span id="pg" class="sub"></span><button id="next">Older</button></div></div><div class="scroll"><table><thead><tr><th>Entry UTC</th><th>JUP</th><th>Gap bp</th><th>Depth</th><th>1h CVD $</th><th>Refill $</th><th>Activity</th><th>Funding bp</th><th>OI 1h</th><th>Net bp</th></tr></thead><tbody id="log"></tbody></table></div><small class="sep">Blank readings appear as “n/a”. Values of zero mean the indicator was measured and returned zero.</small></details></section>
+<section id="book" hidden><div class="eyebrow">Jupiter &nbsp; / &nbsp; Visible orders</div><h1>How orders refill</h1><p class="intro">Sometimes people keep buying or selling at one price even after the visible orders should have run out. Pick a 30-second example to see how much traded there.</p><p class="sub" id="booksub"></p>
+<div class="controls"><label><span>Example ending at (UTC)</span><select id="window"></select></label><div class="compact"><button id="earlier">Earlier</button><button id="later">Later</button></div></div><div class="box stats" id="event"></div><div class="grid"><div class="box"><h2>Orders waiting to trade</h2><p class="sub" id="when"></p><div id="ladder"></div></div><div class="box"><h2>What happened?</h2><p id="explain" style="margin:15px 0"></p><div class="tint warn">Several traders could have placed new orders here. We can’t tell who placed them or how many more tokens they intended to trade.</div></div></div></section>
+<section hidden id="guide"><div><h1>How to read the lab</h1><p class="intro">Start with the price gap. Then see how trading costs and the number of examples affect the result.</p></div>
+<div class="box method">
+<h2>The basics</h2>
+<details open><summary>What are we testing?</summary>
+<p>Bitcoin (BTC) often moves with the wider crypto market. Solana (SOL) also reflects activity in the ecosystem where Jupiter operates. The model uses both to estimate how much Jupiter’s token (JUP) would usually move over the same minutes.</p>
+<p>Imagine the model estimates a 1% rise and JUP rises just 0.4%. JUP trails the estimate by about 0.6 percentage points. We test whether JUP makes up some of that difference over the next interval.</p></details>
+<details><summary>What is a backtest?</summary><p>A backtest applies a rule to past data. A <b>signal</b> is one occasion when the rule would have triggered a simulated trade. Choosing 15 minutes means we measure the gap over 15 minutes and hold the simulated position for the next 15 minutes.</p>
+<p>“Top 10%” means the gap is at least as large as the biggest tenth of gaps in the earlier training period. It says nothing about the odds of making money.</p></details>
+<details><summary>How can a trade gain if JUP falls?</summary><p>The model pairs JUP with offsetting positions in SOL and BTC. This is called a hedge. If JUP is behind, the model takes a <b>long</b> JUP position, which gains when JUP rises. A <b>short</b> position gains when a price falls. The hedge can earn more than the JUP position loses if the other assets fall further, after accounting for the position sizes.</p></details>
+<details><summary>Why can a reversal still lose money?</summary><p>A reversal means the next gap points in the opposite direction. Even a tiny reversal counts. The model can be right about direction but earn too little to cover the costs of opening and closing the trade.</p><p><b>Gross</b> means before costs. <b>Net</b> means after costs. One basis point (bp) is 0.01%, or $1 on a $10,000 position. At one basis point per side, a round trip costs roughly $2.</p></details>
+<details><summary>Why do some filters remove so many signals?</summary><p>We only have detailed orders and open interest on the first day of each month. The app drops any example missing a required reading. With multiple filters on, every enabled condition has to pass. Zero results means there were no matches in this sample.</p><p>In the comparison table, <b>eligible</b> counts the trades with enough data to test a filter. <b>Passed</b> counts those that met its rule. Compare their average results on the same available dates. A few good trades provide weak evidence.</p></details>
+<details><summary>What does the order book show?</summary><p>A bid is a visible offer to buy. An ask is an offer to sell. The difference between the highest bid and lowest ask is the spread. The five rows show the available quantities at the five closest prices on each side.</p><p>When someone trades against an order, part of it disappears. If the quantity keeps returning, a large trader may be revealing a bigger order in small pieces. Other traders placing new orders can produce the same pattern.</p><p><a href="#book">Inspect a refill example</a></p></details>
+<h2>Technical reference</h2>
+<details><summary>What the chart tests</summary><p>We use five-minute JUP, SOL and BTC spot closes against USDT from December 2024 through November 2026. Every month, fit JUP log returns on SOL and BTC log returns plus an intercept over the preceding three months. The gap is the actual JUP move less the fitted move in the same interval. The first three months train the model.</p>
+<p>Select unusually large absolute gaps using the training months. The simulated JUP leg goes against the gap. Hedge SOL and BTC using the opposite regression coefficients, scale absolute leg values to $10,000 total, and close after one bar. Exclude month-crossing exits. A reversal means the next residual has the opposite sign. A profitable position also has to cover costs.</p>
+</details><details><summary>How the filters work</summary>
+<p><b>Depth.</b> At the closing observation, the five best price levels on each side are summed by quantity. A larger bid total supports a long JUP leg and a larger ask total supports a short. We reject stale, crossed or incomplete top-five snapshots.</p>
+<p><b>Flow.</b> Rolling one-hour cumulative volume delta (CVD) is buyer-initiated minus seller-initiated JUP volume in USDT. The sign must agree with the simulated JUP direction.</p>
+<p><b>Refills.</b> Look for a price with at least three active seconds in one 30-second window. At least two seconds must show implied replacement of half the executed quantity. The price must still be quoted, with at least 500 USDT traded, volume at least twice the largest sampled visible size and estimated replacement of half the volume overall. Net bid-side minus ask-side candidate volume must support the trade.</p>
+<p><b>Activity.</b> Average the ratios of Solana DEX volume and Jupiter aggregator volume to their respective seven-day trailing means. Use the UTC day two days before the last five-minute bar opens. Require an average above 1. Sources can revise historical volumes.</p>
+<p><b>Derivatives.</b> Negative JUP perpetual funding supports long JUP, positive supports short. Funding is the latest reported settlement as of the final five-minute bar open. The optional open interest (OI) condition requires rising contract quantity over one hour. These are contextual signals. Spot simulation does not earn funding.</p>
+</details><details><summary>Coverage and costs</summary><p>We have 24 first-of-month samples for the JUP book, trades and open interest. The model tests 21 of those days. Missing values exclude a signal when a related filter is on. The 24-month price archive includes 208 JUP bars with no trades. CVD and funding span the evaluation period.</p><p>The slider is an illustrative all-in charge on traded value at entry and exit. It replaces a fill model. Quotes can move before execution. Borrowing, financing, market impact and exact hedging constraints are omitted. Results are retrospective and repeated filter selection can overfit this sample.</p>
+</details><details><summary>Data sources</summary><p><a href="https://data.binance.vision/">Binance archives</a> · <a href="https://docs.tardis.dev/historical-data-details/binance">Tardis</a> · <a href="https://defillama.com/dexs/chain/solana">Solana DEX volume</a> · <a href="https://defillama.com/protocol/jupiter">Jupiter</a></p></details></div></section><footer>Historical simulation only &nbsp; · &nbsp; No real trades &nbsp; · &nbsp; <a href="#guide">Guide and data sources</a></footer></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)],fmt=(x,n=2)=>x==null||!isFinite(x)?'n/a':x.toLocaleString('en-US',{maximumFractionDigits:n,minimumFractionDigits:n}),money=x=>(x<0?'−':'')+'$'+fmt(Math.abs(x),0),color=x=>x==null?'':x<0?'down':x>0?'up':'',iso=x=>new Date(x*1000).toISOString().slice(0,16).replace('T',' '),metric=(a,b,c,k='')=>'<div><div class="label">'+a+'</div><div class="num '+k+'">'+b+'</div><small>'+c+'</small></div>';
+const rules=[['Book imbalance','The larger side of the order book supports the trade.',6,r=>r[6]*r[1]<0],['Volume delta','Buying or selling over the last hour supports the trade.',7,r=>r[7]*r[1]<0],['Possible refill','Orders appear to refill on the side supporting the trade.',8,r=>r[8]*r[1]<0],['Solana activity','Trading volume is above its seven-day average.',9,r=>r[9]>1],['Derivatives','The trade goes against traders paying funding fees.',10,r=>r[10]*r[1]>0]];
+let tf=5,fee=data.fee,selected=[],page=0,points=[],coords=[];
+$('cost').value=fee;
+$('filters').innerHTML=rules.map(([name,desc],i)=>'<label class="filter"><span><b>'+name+'</b><small>'+desc+'</small></span><input type="checkbox" id="f'+i+'"></label>').join('')+'<label id="oiBox" hidden class="filter"><span>Rising open interest<small>More contracts are open than an hour ago.</small></span><input id="oi" type="checkbox"></label>';
+const mean=(a,f)=>a.length?a.reduce((s,r)=>s+f(r),0)/a.length:null,net=r=>r[3]-fee*r[4];
+function dollars(n){return (n<0?'−':'')+'$'+fmt(Math.abs(n))}
+function update(){
+ fee=+$('cost').value;$('fee').textContent=fmt(fee/100,3)+'%';$('cost').setAttribute('aria-valuetext',$('fee').textContent);$('oiBox').hidden=!$('f4').checked;
+ const useOI=$('f4').checked&&$('oi').checked;
+ const active=rules.map((r,i)=>i).filter(i=>$('f'+i).checked);
+ const eligible=(r,i)=>r[rules[i][2]]!==null&&(!(i===4&&useOI)||r[11]!==null),pass=(r,i)=>rules[i][3](r)&&(!(i===4&&useOI)||r[11]>0);
+ const total=data[tf].filter(r=>r[2]>=+$('q').value&&(!$('period').value||iso(r[0]-1).startsWith($('period').value)));
+ const base=total.filter(r=>active.every(i=>eligible(r,i)));
+ selected=base.filter(r=>active.every(i=>pass(r,i)));page=0;
+ const n=selected.length,g=mean(selected,r=>r[3]),m=mean(selected,net),rev=mean(selected,r=>r[5]),days=new Set(selected.map(r=>Math.floor((r[0]-1)/86400))).size;
+ $('count').textContent=active.length+' / 5';
+ $('coverage').textContent=fmt(base.length,0)+' of '+fmt(total.length,0)+' signals have the required data. '+(active.length?'Trades must pass every filter.':'Try one filter at a time.');
+ $('stats').innerHTML=metric('Simulated trades',fmt(n,0),fmt(days,0)+' trading days')+metric('Reversal rate',n?fmt(rev*100,1)+'%':'n/a','Gap changed direction')+metric('Before costs',n?dollars(g):'n/a','Average per trade',color(g))+metric('After costs',n?dollars(m):'n/a','Average per trade',color(m));
+ let a=0,b=0;points=selected.map(r=>[r[0]+tf*60,a+=r[3],b+=net(r)]);
+ if(n)points.unshift([selected[0][0],0,0]);
+ $('callout').innerHTML=(n?'<b class="'+color(b)+'">'+money(b)+' after costs</b> &nbsp; · &nbsp; '+money(a)+' before costs. '+(g>0?'Break-even cost is '+fmt(g/mean(selected,r=>r[4])/100,4)+'% per side.':'This setup made no gain even before costs.'):'No matching signals. Try switching off a filter or choosing Top 10%.')+
+ (active.length&&n?'<br>Without filters, trades with the same data available averaged '+dollars(mean(base,net))+' after costs.':'')+
+ (n&&(n<100||days<30)?'<div class="tint warn" style="margin-top:10px">Limited coverage. Only '+n+' signals across '+days+' days.</div>':'');
+ $('compare').innerHTML=rules.map(([name],i)=>{let x=total.filter(r=>eligible(r,i)),y=x.filter(r=>pass(r,i)),f=mean(x,net),h=mean(y,net),diff=y.length?h-f:null;return '<tr><td>'+name+(i===4&&useOI?' + OI':'')+'</td><td>'+fmt(x.length,0)+'</td><td>'+fmt(y.length,0)+'</td><td>'+fmt(f)+'</td><td class="'+color(h)+'">'+fmt(h)+'</td><td class="'+color(diff)+'">'+fmt(diff)+'</td></tr>'}).join('');
+ $('export').disabled=!n;log();chart()
+}
+function log(){
+ let end=selected.length-page*10;
+ $('log').innerHTML=selected.slice(Math.max(0,end-10),end).reverse().map(r=>'<tr>'+[iso(r[0]),r[1]<0?'Long':'Short',fmt(r[1]),fmt(r[6]),fmt(r[7],0),fmt(r[8],0),r[9]==null?'n/a':fmt(r[9])+'×',fmt(r[10],3),r[11]==null?'n/a':fmt(r[11])+'%','<b class="'+color(net(r))+'">'+fmt(net(r))+'</b>'].map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+ $('pg').textContent=selected.length?(page+1)+' / '+Math.ceil(selected.length/10):'0 / 0';$('prev').disabled=!page;$('next').disabled=end<=10
+}
+function chart(){
+ const el=$('chart'),w=el.clientWidth,h=el.clientHeight;
+ if(!w)return;
+ $('tip').hidden=true;coords=[];
+ if(!points.length){el.innerHTML='<text x="50%" y="50%" text-anchor="middle" fill="#627676">No signals in this view</text>';return}
+ let t0=points[0][0],t1=points.at(-1)[0],lo=0,hi=0;
+ for(let p of points){lo=Math.min(lo,p[1],p[2]);hi=Math.max(hi,p[1],p[2])}
+ let step=Math.pow(10,Math.floor(Math.log10((hi-lo||1)/4)));
+ step=[1,2,2.5,5,10].map(v=>v*step).find(v=>v>=(hi-lo)/5)||step;
+ lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi+=1;
+ const L=60,R=w-13,B=h-30,T=14,x=v=>L+(R-L)*(v-t0)/(t1-t0||1),y=v=>T+(B-T)*(hi-v)/(hi-lo),label=(x,y,t,anchor='end')=>'<text x="'+x+'" y="'+y+'" font-size="12" fill="#516864" text-anchor="'+anchor+'">'+t+'</text>';
+ let html='<defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#199575" stop-opacity=".15"/><stop offset="100%" stop-color="#199575" stop-opacity=".015"/></linearGradient></defs>';
+ for(let v=lo;v<=hi+step*.001;v+=step){
+ let yy=y(v);html+='<path d="M'+L+' '+yy+'H'+R+'" stroke="'+(Math.abs(v)<step*.001?'#90a69e':'#e6ece9')+'"/>'+label(L-7,yy+4,Math.abs(v)>=1000?+(v/1000).toFixed(2)+'k':+v.toFixed(3))}
+ const count=w<530?3:6;
+ for(let i=0;i<count;i++){let t=t0+(t1-t0)*i/(count-1),d=new Date(1000*t);
+ html+=label(x(t),h-6,t1-t0>86400*100?d.toLocaleDateString('en-GB',{month:'short',year:'2-digit',timeZone:'UTC'}):t1-t0>86400*2?iso(t).slice(5,10):iso(t).slice(11),i===0?'start':i===count-1?'end':'middle')}
+ coords=points.map(p=>x(p[0]));
+ for(let k of [1,2]){
+ let path=points.map((p,i)=>(i?'L':'M')+coords[i].toFixed(2)+' '+y(p[k]).toFixed(2)).join('');
+ if(k===2)html+='<path d="'+path+' L'+R+' '+y(0)+' L'+L+' '+y(0)+'Z" fill="url(#wash)"/>';
+ html+='<path d="'+path+'" stroke="'+(k===1?'#7d8eaf':'#087862')+'" fill="none" stroke-width="'+(k===1?1.6:2.1)+'" stroke-linejoin="round"/>'}
+ el.innerHTML=html+'<line id="cross" y1="'+T+'" y2="'+B+'" stroke="#739189" stroke-dasharray="4 3" visibility="hidden"/>'
+}
+$('chart').onpointermove=e=>{
+ if(!coords.length)return;
+ let x=e.clientX-$('chart').getBoundingClientRect().left;
+ let l=0,h=coords.length-1;while(h>l){let i=(l+h)>>1;if(coords[i]<x)l=i+1;else h=i}
+ if(l&&x-coords[l-1]<coords[l]-x)l--;
+ let t=$('tip'),p=points[l];t.hidden=false;t.innerHTML=iso(p[0])+' UTC<br>Net '+money(p[2])+'<br>Gross '+money(p[1]);t.style.left=Math.max(2,Math.min(coords[l]+10,$('chart').clientWidth-t.offsetWidth))+'px';
+ for(let attr of ['x1','x2'])$('cross').setAttribute(attr,coords[l]);$('cross').setAttribute('visibility','visible')
+};
+$('chart').onpointerleave=()=>{$('tip').hidden=true;$('cross')?.setAttribute('visibility','hidden')};
+$('export').onclick=()=>{
+ let text='entry_utc,minutes,gap_bp,threshold_percentile,cost_per_side_bp,jup_leg,gross_bp,net_bp,reversed,imbalance,cvd_usdt,refill_net_usdt,activity_ratio,funding_bp,oi_1h_pct\n'+selected.map(r=>[iso(r[0]),tf,r[1],$('q').value,fee,r[1]<0?'long':'short',r[3],net(r).toFixed(6),r[5],...r.slice(6)].join(',')).join('\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download='JUP_'+tf+'m_signals.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+$('prev').onclick=()=>{page--;log()};$('next').onclick=()=>{page++;log()};
+function choose(t){tf=t;all('#tf button').forEach(b=>b.classList.toggle('active',parseInt(b.textContent)===t));update()}
+all('#tf button').forEach(b=>b.onclick=()=>choose(parseInt(b.textContent)));
+all('#test select,#test input').forEach(el=>el.oninput=update);
+$('reset').onclick=()=>{$('period').value='';$('q').value='90';$('cost').value=data.fee;all('#filters input').forEach(c=>c.checked=false);choose(5)};
+
+let events=data.refills;
+$('booksub').textContent=events.length+' possible refills across 24 sample days, including the three months used to train the model.';
+$('window').innerHTML=events.map(([t,d,p],i)=>'<option value="'+i+'">'+iso(t)+':'+new Date(t*1000).toISOString().slice(17,19)+' · '+(d>0?'Bid':'Ask')+' '+p+'</option>').join('');
+function show(i){
+ $('window').value=i;$('earlier').disabled=i===0;$('later').disabled=i===events.length-1;
+ let [t,d,p,hits,fills,vol,peak,mult,usd,s]=events[i];
+ $('event').innerHTML=metric(d>0?'Buyer’s price':'Seller’s price',fmt(p,4),'USDT per JUP')+metric('Amount traded',fmt(vol,1),'JUP at this level')+metric('Most on display',fmt(peak,1),'JUP observed')+metric('Traded vs displayed',fmt(mult,2)+'×',fills+' refill seconds');
+ $('explain').textContent='Aggressive '+(d>0?'sellers traded with buyers':'buyers traded with sellers')+' in '+hits+' separate seconds. In '+fills+' of those seconds, at least half the amount traded appears to have been replaced. About '+fmt(usd,0)+' USDT traded in the counted seconds.';
+ $('when').textContent=iso(Math.ceil(t/300)*300)+' UTC · Quantities in JUP. This snapshot can follow the event by up to five minutes.';
+ if(!s){$('ladder').textContent='No valid closing snapshot';return}
+ let max=Math.max(...s.slice(5));
+ $('ladder').innerHTML='<div class="bookline"><b class="up">Buy orders</b><span>Rank</span><b class="down">Sell orders</b></div>'+Array.from({length:5},(_,k)=>'<div class="bookline"><div style="background:linear-gradient(to left,#b9e8d5 '+s[5+k]/max*100+'%,#f2f8f6 0)">'+fmt(s[5+k],1)+'</div><span>'+(k+1)+'</span><div style="background:linear-gradient(to right,#ffd5bf '+s[10+k]/max*100+'%,#fcf5f2 0)">'+fmt(s[10+k],1)+'</div></div>').join('')+'<div class="sep sub">Best bid '+fmt(s[0],4)+' &nbsp; / &nbsp; Best ask '+fmt(s[1],4)+' &nbsp; / &nbsp; Spread '+fmt(s[2])+' bp</div>'
+}
+$('window').onchange=()=>show(+$('window').value);$('earlier').onclick=()=>show(+$('window').value-1);$('later').onclick=()=>show(+$('window').value+1);show(events.length-1);update();window.addEventListener('resize',chart)
+const cases=[
+ {date:'1 Nov 2025',start:135,lo:-.5,hi:2.1,marks:[0,1,2],a:[0,.1,-.025,.1,-.075,.15,.299,.474,.673,.648,.947,.847,.748,.872,.773],b:[0,.404,.074,.026,-.39,-.421,-.124,.47,.823,.509,.777,1.023,.945,1.995,1.346],
+ text:'<b>The gap narrowed.</b> At 03:20 UTC, JUP was up 0.87% and the model estimated a 2.00% rise. Five minutes later, the difference had roughly halved.'},
+ {date:'1 Apr 2025',start:0,lo:-1.5,hi:1,marks:[-1,0,1],a:[0,.237,.568,-.71,-.213,-.307,-.047,.095,.544,.095,.071,-.237,.024,-.568,-1.254],b:[0,.195,.341,-.121,.18,.256,.339,.22,.46,.281,.068,-.272,-.007,-.124,-.464],
+ text:'<b>The gap widened.</b> At 01:05 UTC, JUP was down 0.57% and the model estimated a 0.12% drop. JUP fell further behind over the next five minutes.'}
+];
+let current=0;
+function example(i){
+ current=i;const c=cases[i],el=$('example'),w=el.clientWidth,h=el.clientHeight;
+ if(!w)return;
+ $('narrow').setAttribute('aria-pressed',i===0);$('wide').setAttribute('aria-pressed',i===1);
+ $('caseDate').textContent=c.date;$('exampleText').innerHTML=c.text;
+ const x=j=>38+(w-60)*j/14,y=v=>16+(h-53)*(c.hi-v)/(c.hi-c.lo);
+ const label=(x,y,t,align='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="#c6dfd8" font-size="12">'+t+'</text>';
+ let svg='<defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b6fa80" stop-opacity=".2"/><stop offset="1" stop-color="#b6fa80" stop-opacity="0"/></linearGradient></defs>';
+ for(let v of c.marks)svg+='<path stroke="#ffffff26" d="M37 '+y(v)+'H'+(w-18)+'"/>'+label(29,y(v)+4,(v>0?'+':'')+v+'%','end');
+ for(let j of [0,4,8,13]){
+ let t=c.start+5*j;
+ svg+=label(x(j),h-10,[Math.floor(t/60),t%60].map(n=>String(n).padStart(2,'0')).join(':'),j?'middle':'start')}
+ const path=a=>a.map((v,j)=>(j?'L':'M')+x(j)+','+y(v)).join(' ');
+ svg+='<path fill="url(#fill)" d="'+path(c.a)+'V'+(h-35)+'H38Z"/><path stroke="#fff6" stroke-dasharray="3 4" d="M'+x(13)+' 9V'+(h-30)+'"/>';
+ for(let [a,color] of [[c.b,'#88cef8'],[c.a,'#bbf685']]){
+ svg+='<path stroke="'+color+'" stroke-width="2.7" '+(a===c.b?'stroke-dasharray="6 5"':'')+' fill="none" stroke-linecap="round" stroke-linejoin="round" d="'+path(a)+'"/>';
+ for(let k of [13,14])svg+='<circle fill="'+color+'" stroke="#123e31" stroke-width="2" cx="'+x(k)+'" cy="'+y(a[k])+'" r="'+(k===13?5.3:4)+'"/>'}
+ let yt=y(c.b[13]),yb=y(c.a[13]);svg+='<path stroke="#f8fcef" stroke-width="1.8" d="M'+x(13)+' '+(yt+6)+'V'+(yb-6)+'"/>';
+ const center=(yt+yb)/2;svg+='<rect x="'+(x(13)-48)+'" y="'+(center-11)+'" width="38" height="22" rx="6" fill="#ecf4e3"/><text x="'+(x(13)-29)+'" y="'+(center+4)+'" text-anchor="middle" fill="#11382e" font-weight="600" font-size="12">Gap</text>';
+ el.innerHTML=svg
+}
+$('narrow').onclick=()=>example(0);$('wide').onclick=()=>example(1);
+const practiceRows=data[15].filter(r=>r[6]!=null&&r[6]*r[1]<0);
+const dollar=v=>(v<0?'−':'')+'$'+fmt(Math.abs(v));
+function costs(){
+ const amount=+$('practice').value,pre=mean(practiceRows,r=>r[3]),spent=amount*mean(practiceRows,r=>r[4]);
+ $('practiceValue').textContent=fmt(amount/100,3)+'%';$('practice').setAttribute('aria-valuetext', $('practiceValue').textContent);
+ $('before').textContent=dollar(pre);$('spent').textContent=dollar(-spent);$('after').textContent=dollar(pre-spent);$('after').className=color(pre-spent)
+}
+$('practice').oninput=costs;costs();
+$('try').onclick=()=>{
+ $('reset').click();$('f0').checked=true;$('cost').value=$('practice').value;choose(15);location.hash='test'
+};
+function route(){
+ const key=['test','book','guide'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+ all('nav a').forEach(a=>a.hash==='#'+key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ all('main>section').forEach(s=>s.hidden=s.id!==key);
+ const title=$(key).querySelector('h1');title.tabIndex=-1;
+ document.title=({'test':'Backtest','book':'Order book','guide':'Guide','home':'Home'})[key]+' | JUP Signal Lab';
+ if(key==='test')chart();if(key==='home')example(current);
+ title.focus({preventScroll:true});window.scrollTo(0,0)
+}
+window.onhashchange=route;window.addEventListener('resize',()=>example(current));route();
+</script></body></html>
